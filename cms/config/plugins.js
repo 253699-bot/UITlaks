@@ -21,7 +21,7 @@ const deniedTypes = [
   'application/x-mach-binary',
 ];
 
-module.exports = () => ({
+module.exports = ({ env }) => ({
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',
@@ -32,6 +32,23 @@ module.exports = () => ({
   },
   upload: {
     config: {
+      // En producción las imágenes se guardan en Cloudinary (el disco de Render se borra
+      // en cada reinicio). En local, sin CLOUDINARY_NAME, se usa la carpeta public/uploads.
+      ...(env('CLOUDINARY_NAME')
+        ? {
+            provider: 'cloudinary',
+            providerOptions: {
+              cloud_name: env('CLOUDINARY_NAME'),
+              api_key: env('CLOUDINARY_KEY'),
+              api_secret: env('CLOUDINARY_SECRET'),
+            },
+            actionOptions: {
+              upload: { folder: 'uitalks' },
+              uploadStream: { folder: 'uitalks' },
+              delete: {},
+            },
+          }
+        : {}),
       security: {
         allowedTypes: allowedMediaTypes,
         deniedTypes,

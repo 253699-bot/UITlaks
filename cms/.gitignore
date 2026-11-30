@@ -126,6 +126,6 @@ license.txt
 exports
 .strapi
 dist
-build
+# build/ se versiona: es el panel ya compilado que usa Render (plan gratis sin memoria para compilarlo).
 .strapi-updater.json
 .strapi-cloud.json

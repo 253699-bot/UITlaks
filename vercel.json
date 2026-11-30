@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Sin dependencias de Node: Quarto lo instala el build'",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "_site"
+}

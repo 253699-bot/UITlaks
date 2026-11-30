@@ -1,0 +1,51 @@
+# Blueprint de Render para el CMS de UI Talks (Strapi 5).
+# Render > New > Blueprint > elige el repositorio. Los valores con sync: false
+# se escriben en el panel de Render; nunca en este archivo.
+services:
+  - type: web
+    name: uitalks-cms
+    runtime: node
+    plan: free
+    rootDir: cms
+    # El panel de administración ya va compilado en cms/build (el plan gratis no
+    # tiene memoria para compilarlo). Solo se instalan dependencias.
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start
+    healthCheckPath: /_health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: IS_PROXIED
+        value: "true"
+      - key: PUBLIC_URL
+        sync: false
+      - key: DATABASE_CLIENT
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: DATABASE_POOL_MIN
+        value: "0"
+      - key: APP_KEYS
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: API_TOKEN_SALT
+        generateValue: true
+      - key: TRANSFER_TOKEN_SALT
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_NAME
+        sync: false
+      - key: CLOUDINARY_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET
+        sync: false

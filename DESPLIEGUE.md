@@ -1,0 +1,90 @@
+# UI Talks: publicar Strapi y el blog
+
+Arquitectura final:
+
+```
+Panel Strapi (Render)  ->  API de Strapi  ->  Vercel corre sync-cms-content.mjs + Quarto  ->  sitio estático
+        |                                          ^
+        +-- Webhook al publicar --------------------+  (Deploy Hook de Vercel)
+Base de datos: Neon (PostgreSQL)    Imágenes: Cloudinary
+```
+
+Todo es gratis. El único detalle: en Render gratis el CMS se duerme tras 15 minutos sin uso
+y tarda cerca de un minuto en despertar. El build de Vercel ya lo despierta solo.
+
+## Archivos nuevos o cambiados (carpeta `deploy/`)
+
+| Archivo | Para qué |
+|---|---|
+| `render.yaml` | Crea el servicio de Strapi en Render con un clic (Blueprint). |
+| `vercel.json` y `.vercelignore` | Configuran el build de Vercel sin tocar el panel. |
+| `scripts/vercel-build.sh` | Despierta Strapi antes de sincronizar; corrige un hash de Quarto para ARM. |
+| `cms/config/server.js` | URL pública y confianza en el proxy HTTPS de Render. |
+| `cms/config/plugins.js` | Usa Cloudinary en producción y la carpeta local en tu equipo. |
+| `cms/config/middlewares.js` | Permite ver las imágenes de Cloudinary en el panel. |
+| `cms/package.json` y `package-lock.json` | Agregan `@strapi/provider-upload-cloudinary` 5.59.0. |
+| `cms/.gitignore` | Deja versionar `cms/build`, el panel ya compilado. |
+
+Por qué se sube `cms/build`: compilar el panel necesita unos 2 GB de memoria y el plan gratis
+de Render tiene 512 MB. Strapi ya compilado usa unos 200 MB. Si cambias algo del panel
+(`cms/src/admin`), corre `npm.cmd run build` en `cms` y vuelve a subir `cms/build`.
+
+Importante: `npm.cmd run develop` borra cms/build al arrancar. Para editar contenido en local usa `npm.cmd run start` (el panel compilado), o vuelve a correr `npm.cmd run build` antes de hacer commit.
+
+## Pasos
+
+### 1. En tu computadora
+1. Copiar los archivos de `deploy/` a `UITalks-Local` (lo hago yo si conectas la computadora).
+2. En `cms`: `npm.cmd install` y luego `npm.cmd run build`.
+3. Commit y `git push origin main`.
+
+### 2. Neon (base de datos)
+1. Crea un proyecto llamado `uitalks`, región **US East**.
+2. En **Connect**, copia la *connection string* (empieza con `postgresql://`). Es tu `DATABASE_URL`.
+
+### 3. Cloudinary (imágenes)
+1. En **Settings > API Keys** anota: *Cloud name*, *API Key* y *API Secret*.
+
+### 4. Render (Strapi)
+1. **New > Blueprint**, conecta GitHub y elige `253699-bot/UITlaks`. Render lee `render.yaml`.
+2. Llena los valores que pide:
+   - `PUBLIC_URL`: `https://uitalks-cms.onrender.com` (o la URL que Render te asigne).
+   - `DATABASE_URL`: la de Neon.
+   - `CLOUDINARY_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET`.
+3. **Apply**. Cuando termine, abre `https://uitalks-cms.onrender.com/admin` y crea tu
+   cuenta de administradora (la de producción es nueva, distinta a la local).
+
+### 5. Pasar tu contenido local a producción
+1. En el Strapi de Render: **Settings > Transfer Tokens > Create**, tipo **Push**, duración 7 días.
+2. En tu computadora, en `cms` (con el Strapi local apagado):
+   ```
+   npm.cmd run strapi -- transfer --to https://uitalks-cms.onrender.com/admin
+   ```
+   Pega el token cuando lo pida y confirma. Copia posts, categorías, landings, configuración
+   e imágenes (las imágenes terminan en Cloudinary).
+3. Revisa en el panel de Render que estén los posts y las imágenes. Si alguna imagen no pasó,
+   súbela de nuevo desde la biblioteca multimedia de producción.
+4. Las cuentas de administración y los API tokens no se copian: por eso se crean aparte.
+
+### 6. Token de lectura para Vercel
+En el Strapi de Render: **Settings > API Tokens > Create**, nombre `vercel-build`,
+duración Unlimited, tipo **Read-only**. Cópialo para el paso 7. No lo pegues en el chat.
+
+### 7. Vercel (sitio)
+1. **Add New > Project**, importa `253699-bot/UITlaks`.
+2. La configuración del build sale sola de `vercel.json`.
+3. En **Environment Variables** agrega:
+   - `STRAPI_URL` = `https://uitalks-cms.onrender.com`
+   - `STRAPI_READ_TOKEN` = el token del paso 6
+4. **Deploy**. El sitio queda en `https://<proyecto>.vercel.app`.
+
+### 8. Reconstruir el sitio al publicar
+1. Vercel: **Settings > Git > Deploy Hooks**, nombre `strapi`, rama `main`. Copia la URL.
+2. Strapi (Render): **Settings > Webhooks > Create**, nombre `Vercel`, URL = la del Deploy Hook,
+   eventos: Entry (create, update, delete, publish, unpublish) y Media (create, update, delete).
+3. Guarda y presiona **Trigger** para probar: en Vercel debe empezar un deploy nuevo.
+
+### 9. Prueba final (para la demo)
+1. Edita un post en el panel de Render y presiona **Publish**.
+2. En Vercel aparece un deploy nuevo; en uno o dos minutos el cambio se ve en el sitio.
+3. Repite con Sobre mí y con el UI Talks Kit.
