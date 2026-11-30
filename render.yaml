@@ -6,6 +6,7 @@ services:
     name: uitalks-cms
     runtime: node
     plan: free
+    region: ohio
     rootDir: cms
     # El panel de administración ya va compilado en cms/build (el plan gratis no
     # tiene memoria para compilarlo). Solo se instalan dependencias.
