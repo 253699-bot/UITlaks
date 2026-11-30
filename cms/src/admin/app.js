@@ -5,6 +5,9 @@ const config = {
     logo: '/favicon.svg',
   },
   locales: ['es'],
+  // Panel simplificado: sin tutoriales ni avisos de nuevas versiones.
+  tutorials: false,
+  notifications: { releases: false },
   menu: {
     logo: '/favicon.svg',
   },

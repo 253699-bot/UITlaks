@@ -22,14 +22,13 @@ const deniedTypes = [
 ];
 
 module.exports = ({ env }) => ({
-  'users-permissions': {
-    config: {
-      jwtManagement: 'refresh',
-      sessions: {
-        httpOnly: true,
-      },
-    },
-  },
+  // Panel simplificado: se apagan funciones que este proyecto no usa.
+  // El sitio lee el contenido con API tokens, así que no hace falta el plugin de usuarios públicos.
+  'users-permissions': { enabled: false },
+  // Todo el contenido está en español: sin selector de idiomas.
+  i18n: { enabled: false },
+  // Despliegue en Render, no en Strapi Cloud.
+  'strapi-cloud': { enabled: false },
   upload: {
     config: {
       // En producción las imágenes se guardan en Cloudinary (el disco de Render se borra
