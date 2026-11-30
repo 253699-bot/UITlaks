@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_testimonials",
+  "info": {
+    "displayName": "Testimonio",
+    "description": "Testimonio reutilizable para perfiles y productos."
+  },
+  "options": {},
+  "attributes": {
+    "quote": { "type": "text", "required": true },
+    "name": { "type": "string", "required": true },
+    "role": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "singleType",
+  "collectionName": "landing_profesional",
+  "info": {
+    "singularName": "landing-profesional",
+    "pluralName": "landing-profesionales",
+    "displayName": "Landing profesional",
+    "description": "Contenido editable de la presentación profesional."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitle": {
+      "type": "string",
+      "required": true
+    },
+    "heroSubtitle": {
+      "type": "string"
+    },
+    "aboutText": {
+      "type": "richtext"
+    },
+    "skills": {
+      "type": "richtext"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "profileImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "projects": {
+      "type": "component",
+      "repeatable": true,
+      "component": "landing.project"
+    },
+    "services": {
+      "type": "component",
+      "repeatable": true,
+      "component": "landing.service"
+    },
+    "experience": {
+      "type": "component",
+      "repeatable": true,
+      "component": "landing.experience"
+    },
+    "testimonials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.testimonial"
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "contactLocation": {
+      "type": "string"
+    },
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "landing.link"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

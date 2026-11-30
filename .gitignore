@@ -24,3 +24,24 @@ dist-ssr
 *.sw?
 
 **/*.quarto_ipynb
+
+# Local environment variables and credentials
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local Strapi data and uploaded media
+cms/.tmp/
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+/.quarto/
+/_generated/
+
+# Temporary render verification workspaces and helpers
+/_render-*/
+/_site.integration-test/
+/scripts/render-*-temp.cjs
+
+# Salida de Quarto: Vercel la genera en cada build
+/_site/

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_product_plans",
+  "info": { "displayName": "Plan o precio" },
+  "options": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "price": { "type": "string" },
+    "billingPeriod": { "type": "string" },
+    "description": { "type": "text" },
+    "includedItems": { "type": "text" },
+    "actionLabel": { "type": "string" },
+    "actionUrl": { "type": "string" },
+    "featured": { "type": "boolean", "default": false }
+  }
+}

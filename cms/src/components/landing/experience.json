@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_landing_experiences",
+  "info": { "displayName": "Experiencia" },
+  "options": {},
+  "attributes": {
+    "role": { "type": "string", "required": true },
+    "organization": { "type": "string" },
+    "description": { "type": "text" },
+    "startDate": { "type": "date" },
+    "endDate": { "type": "date" },
+    "current": { "type": "boolean", "default": false }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "landing_producto",
+  "info": {
+    "singularName": "landing-producto",
+    "pluralName": "landing-productos",
+    "displayName": "Landing de producto",
+    "description": "Contenido editable de la página pública del producto."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "tagline": { "type": "string" },
+    "description": { "type": "richtext" },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "gallery": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.gallery-image"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.value"
+    },
+    "benefits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.value"
+    },
+    "plans": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.plan"
+    },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.action"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.faq"
+    },
+    "testimonials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.testimonial"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

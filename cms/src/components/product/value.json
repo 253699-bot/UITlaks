@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_product_values",
+  "info": { "displayName": "Característica o beneficio" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_product_faqs",
+  "info": { "displayName": "Pregunta frecuente" },
+  "options": {},
+  "attributes": {
+    "question": { "type": "string", "required": true },
+    "answer": { "type": "text", "required": true }
+  }
+}

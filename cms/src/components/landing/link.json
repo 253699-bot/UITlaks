@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_landing_links",
+  "info": { "displayName": "Enlace externo" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "url": { "type": "string", "required": true }
+  }
+}

@@ -1,0 +1,12 @@
+---
+title: "Producto"
+format:
+  html:
+    include-in-header: _generated/cms-meta-producto.html
+---
+
+```{=html}
+<main class="page-content product-page">
+  <div id="cms-product-slot"></div>
+</main>
+```

@@ -1,9 +1,16 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - index.qmd
+    - articulos.qmd
+    - sobre-mi.qmd
+    - producto.qmd
+    - "!cms/"
   resources:
     - scripts/main.js
     - assets/favicon.svg
+  pre-render: node scripts/sync-cms-content.mjs
 
 website:
   title: "UI Talks"
@@ -17,10 +24,10 @@ format:
     theme: none
     css: styles.css
     include-before-body: _includes/header.html
-    include-after-body: _includes/scripts.html
+    include-after-body:
+      - _generated/cms-fragments.html
+      - _includes/scripts.html
     toc: false
     smooth-scroll: true
     anchor-sections: false
     title-block-style: none
-    metadata:
-      description: "UI Talks: diseño de interfaces, sistemas de diseño y experiencias digitales."

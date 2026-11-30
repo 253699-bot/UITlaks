@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_product_actions",
+  "info": { "displayName": "Llamada a la acción" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "url": { "type": "string", "required": true },
+    "style": { "type": "enumeration", "enum": ["primary", "secondary"], "default": "primary" }
+  }
+}

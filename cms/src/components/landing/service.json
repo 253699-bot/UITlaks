@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_landing_services",
+  "info": { "displayName": "Servicio" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}
