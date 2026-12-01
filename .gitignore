@@ -30,10 +30,10 @@ dist-ssr
 **/.env.*
 !**/.env.example
 
-# Local Strapi data and uploaded media
-cms/.tmp/
-cms/public/uploads/*
-!cms/public/uploads/.gitkeep
+# La API de Strapi vive en su propio repositorio (UITalks-API).
+# Si te queda una carpeta cms/ o assets-cms/ local, Git la ignora.
+/cms/
+/assets-cms/
 
 /.quarto/
 /_generated/

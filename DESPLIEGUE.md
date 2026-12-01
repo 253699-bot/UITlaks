@@ -1,5 +1,14 @@
 # UI Talks: publicar Strapi y el blog
 
+## Dos repositorios
+
+| Repositorio | Qué contiene | Dónde se despliega |
+|---|---|---|
+| [`253699-bot/UITlaks`](https://github.com/253699-bot/UITlaks) | Frontend: blog Quarto, landings y `cms-view` | Vercel (dos proyectos) |
+| [`253699-bot/UITalks-API`](https://github.com/253699-bot/UITalks-API) | API del CMS (Strapi), `render.yaml` y `assets-cms/` | Render |
+
+Las rutas `cms/...` de abajo ahora están en la raíz de UITalks-API (por ejemplo `cms/config/server.js` es `config/server.js`).
+
 Arquitectura final:
 
 ```
@@ -16,7 +25,7 @@ y tarda cerca de un minuto en despertar. El build de Vercel ya lo despierta solo
 
 | Archivo | Para qué |
 |---|---|
-| `render.yaml` | Crea el servicio de Strapi en Render con un clic (Blueprint). |
+| `render.yaml` (en UITalks-API) | Crea el servicio de Strapi en Render con un clic (Blueprint). |
 | `vercel.json` y `.vercelignore` | Configuran el build de Vercel sin tocar el panel. |
 | `scripts/vercel-build.sh` | Despierta Strapi antes de sincronizar; corrige un hash de Quarto para ARM. |
 | `cms/config/server.js` | URL pública y confianza en el proxy HTTPS de Render. |
@@ -46,7 +55,7 @@ Importante: `npm.cmd run develop` borra cms/build al arrancar. Para editar conte
 1. En **Settings > API Keys** anota: *Cloud name*, *API Key* y *API Secret*.
 
 ### 4. Render (Strapi)
-1. **New > Blueprint**, conecta GitHub y elige `253699-bot/UITlaks`. Render lee `render.yaml`.
+1. **New > Blueprint**, conecta GitHub y elige `253699-bot/UITalks-API`. Render lee `render.yaml`.
 2. Llena los valores que pide:
    - `PUBLIC_URL`: `https://uitalks-cms.onrender.com` (o la URL que Render te asigne).
    - `DATABASE_URL`: la de Neon.

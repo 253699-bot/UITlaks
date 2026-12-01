@@ -34,10 +34,10 @@ export async function loadEnvironment(rootDir, environment = process.env) {
 
   if (environment.NODE_ENV !== 'production') {
     try {
-      localValues = parseEnvFile(await readFile(path.join(rootDir, 'cms', '.env'), 'utf8'));
+      localValues = parseEnvFile(await readFile(path.join(rootDir, '.env'), 'utf8'));
     } catch (error) {
       if (error.code !== 'ENOENT') {
-        throw new Error(`No se pudo leer cms/.env: ${error.message}`, { cause: error });
+        throw new Error(`No se pudo leer .env: ${error.message}`, { cause: error });
       }
     }
   }
@@ -65,7 +65,7 @@ export async function loadEnvironment(rootDir, environment = process.env) {
     throw new Error(
       environment.NODE_ENV === 'production'
         ? 'Falta STRAPI_READ_TOKEN en las variables del entorno de despliegue.'
-        : 'Falta STRAPI_READ_TOKEN. Configura un token de API de solo lectura en cms/.env o en el entorno local.'
+        : 'Falta STRAPI_READ_TOKEN. Configura un token de API de solo lectura en .env o en el entorno local.'
     );
   }
 
