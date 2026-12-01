@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { fetchCmsContent, loadEnvironment, parseEnvFile, renderFragments } from './sync-cms-content.mjs';
+import { fetchCmsContent, legacyHtmlToMarkdown, loadEnvironment, parseEnvFile, renderFragments } from './sync-cms-content.mjs';
 
 const post = (overrides = {}) => ({
   documentId: 'doc-1',
@@ -215,4 +215,19 @@ test('genera fragmentos deterministas y seguros solo con contenido publicado de 
   } finally {
     await rm(rootDir, { recursive: true, force: true });
   }
+});
+
+test('legacyHtmlToMarkdown convierte el HTML importado y quita la cabecera duplicada', () => {
+  const html = `<p class="detail-meta">Autora · 08 oct</p>
+<div class="category-label">DISEÑO UI</div>
+<h1>Título</h1>
+<p class="detail-intro">Intro.</p>
+<h2>Sección &amp; más</h2>
+<p>Usa <code>surface.canvas</code> y <strong>contraste</strong>.</p>
+<ul><li>uno</li><li>dos</li></ul>`;
+  assert.equal(
+    legacyHtmlToMarkdown(html),
+    '# Sección & más\n\nUsa `surface.canvas` y **contraste**.\n\n- uno\n- dos',
+  );
+  assert.equal(legacyHtmlToMarkdown('## Hola\n\nTexto **md**'), '## Hola\n\nTexto **md**');
 });
