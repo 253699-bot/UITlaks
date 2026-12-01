@@ -34,6 +34,9 @@ services:
         value: "0"
       - key: APP_KEYS
         generateValue: true
+      # Sal para anonimizar visitantes en las métricas (hash diario de IP + navegador).
+      - key: METRICS_SALT
+        generateValue: true
       - key: ADMIN_JWT_SECRET
         generateValue: true
       - key: API_TOKEN_SALT

@@ -893,9 +893,12 @@ export async function renderFragments({ posts, categories, landing, blogSettings
     'cms-template-landing-product': fragments['cms-landing-product.html'],
   };
 
-  fragments['cms-fragments.html'] = Object.entries(templates)
+  // Baliza de métricas de navegación servida por el CMS (detecta el sitio por la ruta).
+  const beacon = `<script src="${escapeHtml(new URL('/api/metrics/beacon.js', baseUrl).href)}" data-site="auto" defer></script>`;
+
+  fragments['cms-fragments.html'] = `${Object.entries(templates)
     .map(([id, content]) => `<template id="${id}">${content}</template>`)
-    .join('\n');
+    .join('\n')}\n${beacon}`;
 
   return fragments;
 }

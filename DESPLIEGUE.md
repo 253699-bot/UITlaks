@@ -88,3 +88,47 @@ duración Unlimited, tipo **Read-only**. Cópialo para el paso 7. No lo pegues e
 1. Edita un post en el panel de Render y presiona **Publish**.
 2. En Vercel aparece un deploy nuevo; en uno o dos minutos el cambio se ve en el sitio.
 3. Repite con Sobre mí y con el UI Talks Kit.
+
+## Parte 2: CMS propio (cms-view) y dashboard de métricas
+
+Esta parte sigue los repos de la materia: `cms-view` (React + TypeScript con MVVM),
+`static-sites-generator` (Quarto como motor estático) y `metrics-navigation` (baliza + API de métricas).
+
+```
+Blog Quarto (Vercel) ──beacon.js──┐
+Landing del CMS (Vercel) ─────────┼──> Strapi /api/metrics/collect ──> tabla page_views (Neon)
+                                  │
+cms-view (Vercel) ── token ──> Strapi /api/metrics/summary  → Dashboard
+                         └──> Strapi /api/posts, /api/blog-settings, ... → Contenido
+```
+
+### 10. Subir los cambios
+1. En `UITalks-Local`, revisa la rama `feature/cms-view-metricas` y súbela:
+   `git push -u origin feature/cms-view-metricas`. Luego haz merge a `main` (o abre un PR).
+2. Render vuelve a desplegar Strapi solo. **No hace falta recompilar `cms/build`**: no se tocó el panel.
+3. En Render, si el servicio ya existía, agrega la variable `METRICS_SALT` con un valor aleatorio largo
+   (Environment > Add). Si no la pones, se usa la primera de `APP_KEYS`.
+
+### 11. Token de acceso total para cms-view
+En el Strapi de Render: **Settings > API Tokens > Create**, nombre `cms-view`, tipo **Full access**,
+duración la que prefieras. Este token es la "contraseña" del CMS: guárdalo tú, no lo subas a Git ni lo
+pegues en el chat. El token `vercel-build` sigue siendo de solo lectura.
+
+### 12. Vercel: segundo proyecto para cms-view
+1. **Add New > Project**, importa otra vez `253699-bot/UITlaks`.
+2. **Root Directory**: `cms-view`. Framework: Vite (sale solo de `cms-view/vercel.json`).
+3. Variables de entorno:
+   - `VITE_STRAPI_URL` = `https://uitalks-cms.onrender.com`
+   - `VITE_BLOG_URL` = `https://uitalks-blog.vercel.app`
+4. **Deploy**. Por ejemplo, queda en `https://uitalks-cms-view.vercel.app`.
+5. Abre la landing del CMS, presiona **Entrar al panel** y pega el token del paso 11.
+
+### 13. Reconstruir el blog para instalar la baliza
+El script de sincronización ahora agrega `beacon.js` a todas las páginas del blog.
+Haz un redeploy del proyecto del blog en Vercel (o publica cualquier cambio en Strapi).
+
+### 14. Prueba final de métricas
+1. Abre el blog, un artículo, Sobre mí y Producto desde tu celular y tu computadora.
+2. En cms-view > Dashboard elige **24 h**: deben aparecer las visitas por sitio, la permanencia
+   y el ranking. Las visitas de bots (y de navegadores automatizados) se cuentan aparte.
+3. En cms-view > Contenido > Landing del CMS cambia el título, presiona **Publicar** y recarga la landing.
