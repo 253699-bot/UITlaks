@@ -445,8 +445,55 @@ function renderInlineMarkdown(value) {
   return output.join('');
 }
 
+function decodeHtmlEntities(value) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code) => {
+    if (code[0] === '#') {
+      const point = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+      return Number.isFinite(point) && point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+    }
+    return named[code.toLowerCase()] ?? entity;
+  });
+}
+
+// Los posts importados del sitio estático guardaron HTML en `content`, pero el campo es Markdown.
+// Se convierte a Markdown (y se quitan la cabecera duplicada: categoría, título, metadatos e intro)
+// para que renderContent lo escape y lo dibuje igual que un post escrito en el CMS.
+export function legacyHtmlToMarkdown(content) {
+  const source = String(content || '');
+  if (!/<\/?(p|h[1-6]|div|ul|ol|li|blockquote|br)\b[^>]*>/i.test(source)) return source;
+
+  const inline = (html) => decodeHtmlEntities(
+    html
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
+      .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*')
+      .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
+      .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, '[$2]($1)')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  );
+
+  const blocks = [];
+  const blockPattern = /<(h[1-6]|p|div|li|blockquote)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
+  for (const [, tag, attributes, inner] of source.matchAll(blockPattern)) {
+    const name = tag.toLowerCase();
+    if (name === 'h1' || /class="[^"]*\b(detail-meta|detail-intro|category-label)\b/i.test(attributes)) continue;
+    const text = inline(inner);
+    if (!text) continue;
+    if (/^h[2-6]$/.test(name)) blocks.push(`${'#'.repeat(Math.min(Number(name[1]) - 1, 3))} ${text}`);
+    else if (name === 'li') blocks.push(`- ${text}`);
+    else if (name === 'blockquote') blocks.push(`> ${text}`);
+    else blocks.push(text);
+  }
+  return blocks
+    .map((block, index) => (index && !(block.startsWith('- ') && blocks[index - 1].startsWith('- ')) ? '\n\n' : index ? '\n' : '') + block)
+    .join('');
+}
+
 function renderContent(content) {
-  const lines = String(content || '').replace(/\r\n?/g, '\n').split('\n');
+  const lines = legacyHtmlToMarkdown(content).replace(/\r\n?/g, '\n').split('\n');
   const blocks = [];
   let paragraph = [];
   let list = [];
