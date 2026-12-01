@@ -1,0 +1,54 @@
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.login-card {
+  display: grid;
+  gap: 14px;
+  width: min(420px, 100%);
+  padding: 28px;
+}
+
+.login-brand {
+  justify-self: start;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.login-card h1 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+.login-card p,
+.login-card small {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-card a {
+  color: var(--accent);
+}
+
+.login-card .form-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-card .btn-primary {
+  height: 40px;
+}
+
+.login-error {
+  color: var(--danger) !important;
+}

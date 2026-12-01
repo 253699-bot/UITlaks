@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "page_views",
+  "info": {
+    "singularName": "page-view",
+    "pluralName": "page-views",
+    "displayName": "Métrica: visita",
+    "description": "Visitas registradas por la baliza (beacon.js) en el blog, las landings y la landing del CMS."
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "attributes": {
+    "viewId": { "type": "string", "unique": true, "required": true },
+    "site": {
+      "type": "enumeration",
+      "enum": ["blog", "landing-profesional", "landing-producto", "landing-cms"],
+      "required": true
+    },
+    "path": { "type": "string", "required": true },
+    "title": { "type": "string" },
+    "referrer": { "type": "string" },
+    "visitorHash": { "type": "string", "required": true },
+    "sessionId": { "type": "string", "required": true },
+    "dwellSec": { "type": "integer", "default": 0 },
+    "device": { "type": "enumeration", "enum": ["desktop", "mobile", "tablet"] },
+    "isBot": { "type": "boolean", "default": false },
+    "occurredAt": { "type": "datetime", "required": true }
+  }
+}

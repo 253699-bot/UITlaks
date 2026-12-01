@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "landing_cms",
+  "info": {
+    "singularName": "landing-cms",
+    "pluralName": "landing-cmss",
+    "displayName": "Landing del CMS",
+    "description": "Página pública de presentación del CMS de UI Talks."
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "heroKicker": { "type": "string" },
+    "heroTitle": { "type": "string" },
+    "heroDescription": { "type": "text" },
+    "primaryCtaLabel": { "type": "string" },
+    "secondaryCtaLabel": { "type": "string" },
+    "secondaryCtaUrl": { "type": "string" },
+    "featuresTitle": { "type": "string" },
+    "features": { "type": "component", "repeatable": true, "component": "product.value" },
+    "metricsTitle": { "type": "string" },
+    "metricsDescription": { "type": "text" },
+    "footerText": { "type": "string" }
+  }
+}

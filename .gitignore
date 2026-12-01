@@ -45,3 +45,6 @@ cms/public/uploads/*
 
 # Salida de Quarto: Vercel la genera en cada build
 /_site/
+
+# Paquetes de exportación locales
+*.tar.gz

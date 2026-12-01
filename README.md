@@ -8,6 +8,17 @@ UI Talks conserva Quarto como generador estático y Strapi 5.59.0 como CMS centr
 
 Las páginas reciben el contenido publicado de Strapi antes de cada compilación. Los modelos de contenido y el panel están en `cms/`.
 
+## Arquitectura según los repos de la materia
+
+| Repo de ejemplo | En UI Talks |
+|---|---|
+| `cms-view` (React + TS, MVVM) | [`cms-view/`](./cms-view/README.md): landing del CMS, login, contenido y dashboard. |
+| `static-sites-generator` (Astro/Hugo/**Quarto**) | Quarto compila el blog con el contenido publicado (`scripts/sync-cms-content.mjs`). |
+| `metrics-navigation` (beacon + API de métricas) | `cms/src/api/page-view`: `beacon.js`, `/api/metrics/collect`, `/summary` y `/documents/:id`. |
+
+Las cuatro piezas: **landing del blog** (`/`), **blog** (`/articulos.html`), **landing del CMS** (`cms-view`, ruta `#/`)
+y el **CMS** que las administra con su **dashboard de métricas**. Despliegue paso a paso: [`DESPLIEGUE.md`](./DESPLIEGUE.md).
+
 ## Desarrollo local
 
 Requisitos: Node.js 20 o posterior, npm, Quarto CLI y Git.

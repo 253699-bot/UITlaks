@@ -204,6 +204,8 @@ test('genera fragmentos deterministas y seguros solo con contenido publicado de 
     assert.match(fragments['cms-meta-producto.html'], /og:title" content="Producto UI"/);
     assert.match(fragments['cms-meta-producto.html'], /robots/);
 
+    assert.match(fragments['cms-fragments.html'], /<script src="https:\/\/cms\.test\/api\/metrics\/beacon\.js" data-site="auto" defer><\/script>$/);
+
     const repeated = await renderFragments(input);
     assert.deepEqual(repeated, fragments);
 
