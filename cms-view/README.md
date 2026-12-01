@@ -22,7 +22,7 @@ src/
 
 ## Métricas (estilo metrics-navigation)
 
-Strapi expone las rutas en `cms/src/api/page-view`:
+Strapi expone las rutas en `src/api/page-view` del repositorio [UITalks-API](https://github.com/253699-bot/UITalks-API):
 
 - `GET /api/metrics/beacon.js`: baliza sin cookies. Sesión en `sessionStorage`, visitante = hash diario
   de IP + navegador con sal (no se guarda la IP). Registra vistas, cambios de `#hash` y tiempo visible.

@@ -24,15 +24,14 @@ const post = (overrides = {}) => ({
 async function createProject() {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), 'uitalks-sync-'));
   await writeFile(path.join(rootDir, 'articulos.qmd'), '<section class="article-list"></section>');
-  await mkdir(path.join(rootDir, 'cms'), { recursive: true });
   return rootDir;
 }
 
-test('lee STRAPI_URL y STRAPI_READ_TOKEN de cms/.env en local sin mostrar valores', async () => {
+test('lee STRAPI_URL y STRAPI_READ_TOKEN de .env en local sin mostrar valores', async () => {
   const rootDir = await createProject();
   try {
     await writeFile(
-      path.join(rootDir, 'cms', '.env'),
+      path.join(rootDir, '.env'),
       'STRAPI_URL=https://cms.example.test\nSTRAPI_READ_TOKEN="local-secret-value"\n'
     );
     const config = await loadEnvironment(rootDir, { NODE_ENV: 'development' });
@@ -44,11 +43,11 @@ test('lee STRAPI_URL y STRAPI_READ_TOKEN de cms/.env en local sin mostrar valore
   }
 });
 
-test('en producción exige variables del entorno y no lee cms/.env', async () => {
+test('en producción exige variables del entorno y no lee .env', async () => {
   const rootDir = await createProject();
   try {
     await writeFile(
-      path.join(rootDir, 'cms', '.env'),
+      path.join(rootDir, '.env'),
       'STRAPI_URL=https://local.example.test\nSTRAPI_READ_TOKEN=local-only\n'
     );
     await assert.rejects(
